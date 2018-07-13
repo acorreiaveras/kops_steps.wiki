@@ -78,6 +78,7 @@ Obter os nodes criados
     kubectl get pods
     kubectl get deployments
 
-    Para criar um load balancer entre os dois containers 
-        kubectl expose deployment sample-nginx --port=80 --type=LoadBalancer
-        kubectl get services -o wide
+Para criar um load balancer entre os dois containers 
+    
+    kubectl expose deployment sample-nginx --port=80 --type=LoadBalancer
+    kubectl get services -o wide
