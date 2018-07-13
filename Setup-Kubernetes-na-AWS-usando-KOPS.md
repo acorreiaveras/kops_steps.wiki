@@ -43,13 +43,18 @@ Para criar o cluster:
     
     kops update cluster useast1.k8s.appychip.vpc --yes
 
+
 Após a criação dos clusters, deve-se alterar os domínios no Route 53
+
 
 Será criado um domínio api.[nome do cluster], esse domínio deve ser copiado para o domínio público de origem. 
 
+
 Obter os nodes criados
 
+
     kubectl get nodes
+
 
 ## Kubernetes UI
     
