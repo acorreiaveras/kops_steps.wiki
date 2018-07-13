@@ -8,11 +8,11 @@ Configurações AWS
     Criar role 
         Criar um role de comunicação entre a instância EC2 e o bucket S3
     
-    Habilitar as seguintes permissões para o IAM
-        AmazonEC2FullAccess
-        AmazonRoute53FullAccess
-        AmazonS3FullAccess
-        AmazonVPCFullAccess
+Habilitar as seguintes permissões para o IAM
+     AmazonEC2FullAccess
+     AmazonRoute53FullAccess
+     AmazonS3FullAccess
+     AmazonVPCFullAccess
 
 ## Instalar Kubectl 
 ### Instalar na instância Ubuntu 
@@ -30,8 +30,8 @@ Configurações AWS
 ### Criar um Bucket S3
 Onde os arquivos de configuração do cluster serão salvos
 
-        aws s3 mb s3://clusters.k8s.appychip.vpc
-        export KOPS_STATE_STORE=s3://clusters.k8s.appychip.vpc
+    aws s3 mb s3://clusters.k8s.appychip.vpc
+    export KOPS_STATE_STORE=s3://clusters.k8s.appychip.vpc
 
 ### Criar um Kubernetes Cluster
 
@@ -58,24 +58,24 @@ Obter os nodes criados
 
 ## Kubernetes UI
     
-    Para instalar o dashboard
+Para instalar o dashboard
 
     kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/master/src/deploy/recommended/kubernetes-dashboard.yaml
 
-    Lembrando que, o dashboard apenas é suportado em versões > 1.8
+Lembrando que, o dashboard apenas é suportado em versões > 1.8
 
-    Para atualizar o cluster 
+Para atualizar o cluster 
 
-        kops edit cluster $NAME
-            Defina KubernetesVersion com a versão desejada (e.g. v1.3.5)
-            kops update cluster $NAME --yes
-            kops rolling-update cluster $NAME --yes
+    kops edit cluster $NAME
+    # Defina KubernetesVersion com a versão desejada (e.g. v1.3.5)
+    kops update cluster $NAME --yes
+    kops rolling-update cluster $NAME --yes
 
-    Obter credenciais para acessar o dashboard 
+Obter credenciais para acessar o dashboard 
 
     kops get secrets admin --type secret -oplaintext
 
-        Usuário padrão: admin
+    Usuário padrão: admin
 
 ## Deploy container Nginx 
 
