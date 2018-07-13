@@ -1,14 +1,15 @@
-Requisitos
-    AWS Ubuntu Instance
-        Habilitar AWS CLI
-    Domínio Route 53
-    S3 Bucket 
+**Requisitos**
+    
+* AWS Ubuntu Instance (Habilitar AWS CLI)
+* Domínio Route 53
+* S3 Bucket 
 
-Configurações AWS
-    Criar role 
-        Criar um role de comunicação entre a instância EC2 e o bucket S3
+**Configurações AWS**
+    
+* Criar role - Criar um role de comunicação entre a instância EC2 e o bucket S3
     
 Habilitar as seguintes permissões para o IAM
+
      AmazonEC2FullAccess
      AmazonRoute53FullAccess
      AmazonS3FullAccess
