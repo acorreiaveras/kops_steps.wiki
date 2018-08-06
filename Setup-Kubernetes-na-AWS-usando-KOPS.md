@@ -38,12 +38,11 @@ Onde os arquivos de configuração do cluster serão salvos
 
 Definir os parâmetros para criação do cluster
 
-    kops create cluster --cloud=aws --zones=us-east-1d --name=useast1.k8s.appychip.vpc --dns-zone=appychip.vpc --dns private
-
-Para criar o cluster:
-    
-    kops update cluster useast1.k8s.appychip.vpc --yes
-
+kops create cluster \
+--name cluster.kubernetes-aws.io \
+--zones us-west-2a \
+--state s3://kubernetes-aws-io \
+--yes
 
 Após a criação dos clusters, deve-se alterar os domínios no Route 53
 
