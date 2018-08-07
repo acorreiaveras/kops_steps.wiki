@@ -14,6 +14,7 @@ Habilitar as seguintes permissões para o IAM
      AmazonRoute53FullAccess
      AmazonS3FullAccess
      AmazonVPCFullAccess
+     IAMFullAccess
 
 ## Instalar Kubectl 
 ### Instalar na instância Ubuntu 
@@ -31,17 +32,17 @@ Habilitar as seguintes permissões para o IAM
 ### Criar um Bucket S3
 Onde os arquivos de configuração do cluster serão salvos
 
-    aws s3 mb s3://clusters.k8s.appychip.vpc
-    export KOPS_STATE_STORE=s3://clusters.k8s.appychip.vpc
+    aws s3 mb s3://clusters.kops.com
+    export KOPS_STATE_STORE=s3://clusters.kops.com
 
 ### Criar um Kubernetes Cluster
 
 Definir os parâmetros para criação do cluster
 
 kops create cluster \
---name cluster.kubernetes-aws.io \
+--name cluster.kops.com\
 --zones us-west-2a \
---state s3://kubernetes-aws-io \
+--state s3://clusters.kops.com \
 --yes
 
 Após a criação dos clusters, deve-se alterar os domínios no Route 53
@@ -49,9 +50,11 @@ Após a criação dos clusters, deve-se alterar os domínios no Route 53
 
 Será criado um domínio api.[nome do cluster], esse domínio deve ser copiado para o domínio público de origem. 
 
+Para verificar o cluster 
+
+    kops validate cluster
 
 Obter os nodes criados
-
 
     kubectl get nodes
 
@@ -72,10 +75,14 @@ Para atualizar o cluster
     kops rolling-update cluster $NAME --yes
 
 Obter credenciais para acessar o dashboard 
+    
+    kubectl config view
+
+*Usuário padrão: admin
+
+Obter token de acesso ao dashboard
 
     kops get secrets admin --type secret -oplaintext
-
-    Usuário padrão: admin
 
 ## Deploy container Nginx 
 
