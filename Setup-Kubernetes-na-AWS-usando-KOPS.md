@@ -37,18 +37,23 @@ Onde os arquivos de configuração do cluster serão salvos
 
 ### Criar um Kubernetes Cluster
 
+Gerar chaves para autenticação 
+ssh-keygen
+
 Definir os parâmetros para criação do cluster
 
-kops create cluster \
---name cluster.kops.com\
---zones us-west-2a \
---state s3://clusters.kops.com \
+kops create cluster 
+--name cluster.kops.0secops.com 
+--node-size t2.small 
+--master-size t2.medium 
+--zones us-west-1c 
+--state s3://kops.0secops.com 
+--dns-zone kops.0secops.com 
 --yes
 
-Após a criação dos clusters, deve-se alterar os domínios no Route 53
+*Configuração do Route 53* 
 
-
-Será criado um domínio api.[nome do cluster], esse domínio deve ser copiado para o domínio público de origem. 
+https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html
 
 Para verificar o cluster 
 
