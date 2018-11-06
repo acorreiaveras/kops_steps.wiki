@@ -32,8 +32,12 @@ Habilitar as seguintes permissões para o IAM
 ### Criar um Bucket S3
 Onde os arquivos de configuração do cluster serão salvos
 
-    aws s3 mb s3://clusters.kops.com
-    export KOPS_STATE_STORE=s3://clusters.kops.com
+    aws s3 mb s3://kops.0secops.com 
+    export KOPS_STATE_STORE=s3://kops.0secops.com 
+
+## Configurar Route 53
+
+https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html
 
 ### Criar um Kubernetes Cluster
 
@@ -51,9 +55,6 @@ Definir os parâmetros para criação do cluster
     --dns-zone kops.0secops.com 
     --yes
 
-*Configuração do Route 53* 
-
-https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html
 
 Para verificar o cluster 
 
