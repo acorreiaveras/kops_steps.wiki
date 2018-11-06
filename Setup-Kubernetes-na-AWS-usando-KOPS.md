@@ -42,14 +42,14 @@ ssh-keygen
 
 Definir os parâmetros para criação do cluster
 
-kops create cluster 
---name cluster.kops.0secops.com 
---node-size t2.small 
---master-size t2.medium 
---zones us-west-1c 
---state s3://kops.0secops.com 
---dns-zone kops.0secops.com 
---yes
+    kops create cluster 
+    --name cluster.kops.0secops.com 
+    --node-size t2.small 
+    --master-size t2.medium 
+    --zones us-west-1c 
+    --state s3://kops.0secops.com 
+    --dns-zone kops.0secops.com 
+    --yes
 
 *Configuração do Route 53* 
 
