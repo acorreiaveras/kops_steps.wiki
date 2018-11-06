@@ -35,7 +35,7 @@ Onde os arquivos de configuração do cluster serão salvos
     aws s3 mb s3://kops.0secops.com 
     export KOPS_STATE_STORE=s3://kops.0secops.com 
 
-## Configurar Route 53
+### Configurar Route 53
 
 https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-routing-traffic-for-subdomains.html
 
@@ -54,7 +54,6 @@ Definir os parâmetros para criação do cluster
     --state s3://kops.0secops.com 
     --dns-zone kops.0secops.com 
     --yes
-
 
 Para verificar o cluster 
 
